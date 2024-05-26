@@ -36,7 +36,7 @@ private void Awake()
 {
     CultureInfo cultureInfo = new CultureInfo("pt-BR"); // Creates a culture info from a given language tag
     Locale locale = LocalizationHandler.GetCreateLocale(cultureInfo);
-    LocalizationHandler.AddKeyTranslationForLocale(locale, "Sleep", "Dormir"); // Adds translation for the "Sleep" key which is used in-game, this is a valid translation and would show up if the game had an option for Brazilian Portuguese locale!
+    LocalizationHandler.AddKeyTranslationForLocale(locale, "Sleep", "Dormir"); // Adds translation for the "Sleep" key which is used in-game, this is a valid translation and would show up if the game has an option for Brazilian Portuguese locale!
 
     // Alternatively:
     LocalizationHandler.AddKeyTranslationForLocale(locale, LocalizationKeys.Keys.Sleep, "Dormir");
@@ -61,9 +61,15 @@ private void Awake()
 
     CultureInfo cultureInfo = new CultureInfo("pt-BR"); // Creates a culture info from a given language tag
     Locale locale = LocalizationHandler.GetCreateLocale(cultureInfo);
-    LocalizationHandler.AddKeyTranslationsForLocale(locale, translationDictionary); // These are valid translations and would show up if the game had an option for Brazilian Portuguese locale!
+    LocalizationHandler.AddKeyTranslationsForLocale(locale, translationDictionary); // These are valid translations and would show up if the game has an option for Brazilian Portuguese locale!
 }
 ```  
+
+## AddKeyTranslationForAllLocales
+TODO
+
+## AddKeyTranslationsForAllLocales
+TODO
 
 ## SetKeyTranslationForLocale
 Replaces a translation with a specified key from a locale.  
@@ -130,6 +136,12 @@ private void Awake()
 }
 ```
 
+## SetKeyTranslationForAllLocales
+TODO
+
+## SetKeyTranslationsForAllLocales
+TODO
+
 ## GetLocalizedString
 Gets translation string from the current language dictionary with a given key, may return null if translation doesn't exist.
   
@@ -139,7 +151,7 @@ private void Awake()
 {
     CultureInfo cultureInfo = new CultureInfo("pt-BR"); // Creates a culture info from a given language tag
     Locale locale = LocalizationHandler.GetCreateLocale(cultureInfo);
-    LocalizationHandler.AddKeyTranslationForLocale(locale, "Sleep", "Dormir"); // Adds translation for the "Sleep" key which is used in-game, this is a valid translation and would show up if the game had an option for Brazilian Portuguese locale!
+    LocalizationHandler.AddKeyTranslationForLocale(locale, "Sleep", "Dormir"); // Adds translation for the "Sleep" key which is used in-game, this is a valid translation and would show up if the game has an option for Brazilian Portuguese locale!
     string? translation = LocalizationHandler.GetLocalizedString("Sleep"); // Will get the translation for the "Sleep" key from the current game language being used, if the current game language is pt-BR it will return "Dormir"
 
     // Alternatively:
@@ -148,3 +160,7 @@ private void Awake()
     // Alternatively:
     LocalizationHandler.GetLocalizedString(Enum.Parse<LocalizationKeys.Keys>("Sleep"));
 }
+```
+
+## LocaleAdded
+TODO
