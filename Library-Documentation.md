@@ -66,10 +66,38 @@ private void Awake()
 ```  
 
 ## AddKeyTranslationForAllLocales
-TODO
+Same as `AddKeyTranslationForLocale` but adds it to all available locales instead.  
+  
+Example:  
+```csharp
+private void Awake()
+{
+    LocalizationHandler.AddKeyTranslationForAllLocales("Sleep", "Dormir"); // Adds translation for the "Sleep" key which is used in-game, this is a valid translation and would show up if the game has an option for Brazilian Portuguese locale!
+
+    // Alternatively:
+    LocalizationHandler.AddKeyTranslationForAllLocales(LocalizationKeys.Keys.Sleep, "Dormir");
+
+    // Alternatively:
+    LocalizationHandler.AddKeyTranslationForAllLocales(Enum.Parse<LocalizationKeys.Keys>("Sleep"), "Dormir");
+}
+```
 
 ## AddKeyTranslationsForAllLocales
-TODO
+Same as `AddKeyTranslationsForLocale` but adds it to all available locales instead.  
+  
+Example:  
+```csharp
+private void Awake()
+{
+    Dictionary<string, string> translationDictionary = new Dictionary<string, string>()
+    {
+        {"Sleep", "Dormir"},
+        {"Save", "Salvar"},
+    };
+
+    LocalizationHandler.AddKeyTranslationsForAllLocales(translationDictionary); // These are valid translations and would show up if the game has an option for Brazilian Portuguese locale!
+}
+``` 
 
 ## SetKeyTranslationForLocale
 Replaces a translation with a specified key from a locale.  
@@ -111,6 +139,42 @@ private void Awake()
 }
 ```
 
+## SetKeyTranslationForAllLocales
+Same as `SetKeyTranslationForLocale` but sets to all available locales instead.  
+  
+Example:  
+```csharp
+private void Awake()
+{
+    LocalizationHandler.AddKeyTranslationForAllLocales("Views", "Visualisassoes"); // This translation is wrong but valid and would still show up.
+    LocalizationHandler.SetKeyTranslationForAllLocales("Views", "Visualizações"); // This translation is correct and still valid!
+}
+```
+
+## SetKeyTranslationsForAllLocales
+Same as `SetKeyTranslationsForLocale` but sets to all available locales instead.  
+  
+Example:  
+```csharp
+private void Awake()
+{
+    Dictionary<string, string> translationDictionary = new Dictionary<string, string>()
+    {
+        { "Sleep", "Durmir" },
+        { "Save", "Sauva" },
+    };
+
+    LocalizationHandler.AddKeyTranslationsForAllLocales(translationDictionary); // These are wrong but valid translations and would still show up!
+
+    Dictionary<string, string> correctTranslationDictionary = new Dictionary<string, string>()
+    {
+        { "Sleep", "Dormir" },
+        { "Save", "Salvar" },
+    };
+    LocalizationHandler.SetKeyTranslationsForAllLocales(correctTranslationDictionary); // These are correct and still valid!
+}
+```
+
 ## SetKeyTranslationsDictionaryForLocale
 Replaces the entire locale's dictionary for the given one, or adds a dictionary to the given locale if it doesn't exist.
 
@@ -134,13 +198,7 @@ private void Awake()
     * (and adding if it doesn't exist)
     */
 }
-```
-
-## SetKeyTranslationForAllLocales
-TODO
-
-## SetKeyTranslationsForAllLocales
-TODO
+```  
 
 ## GetLocalizedString
 Gets translation string from the current language dictionary with a given key, may return null if translation doesn't exist.
@@ -163,4 +221,17 @@ private void Awake()
 ```
 
 ## LocaleAdded
-TODO
+Fired whenever a *new* locale is added to the AvailableLocales list through the library.  
+Pretty much allows you to retroactively add to locales.  
+  
+Example: 
+```csharp
+private void Awake()
+{
+    LocalizationHandler.AddKeyTranslationForAllLocales("Sleep", "Dormir"); // Adds translation for the "Sleep" key which is used in-game, this is a valid translation and would show up if the game has an option for Brazilian Portuguese locale!
+    LocalizationHandler.LocaleAdded += delegate(Locale locale)
+    {
+        LocalizationHandler.AddKeyTranslationForLocale(locale, "Sleep", "Dormir");
+    };
+}
+```
